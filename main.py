@@ -58,7 +58,11 @@ else:
        
         if st.button("Sign in with Google"):
                 st.login()
-
+        if st.user.is_logged_in:
+            st.success("Google authentication successful!")
+            st.write(st.user.get("email"))
+        else:
+            st.warning("User is not authenticated")
 
         google_email = st.user.get("email")
 
