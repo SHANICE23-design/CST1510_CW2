@@ -22,6 +22,7 @@ class Login_information:
 
     def require_login(self):
         """Put this at the top of every page that needs a login.Logged out?The page stops here."""
+        self.init_session()
         if not st.session_state["logged_in"]:
             st.warning("Please log in first: got to the Home page.")
             st.stop()
