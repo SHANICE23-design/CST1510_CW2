@@ -1,0 +1,8 @@
+requests
+pandas
+bcrypt
+streamlit
+openai
+pytest
+secrets
+auth
