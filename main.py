@@ -5,16 +5,38 @@ from app_model.db import Database
 from app_model.schema import User_Table
 from app_model.session import Login_information
 from app_model.users import User_information
+from pathlib import Path
+from app_model.records import Records
+
 table_2 = User_Table()
 db4 = Database()
 s2 = Login_information()
 user3 = User_information()
+r1 = Records()
+
 
 st.set_page_config(page_title="CST1510 Data App",layout="wide")
 s2.init_session()
 
 conn = db4.connect_database()
 table_2.create_user_table(conn)
+# Load earthquake data if the records table is empty
+data_folder = Path(__file__).parent / "DATA"
+csv_file = data_folder / "raw.csv"
+
+cur = conn.cursor()
+cur.execute("""
+    SELECT name
+    FROM sqlite_master
+    WHERE type='table' AND name='records'
+""")
+
+if cur.fetchone() is None:
+    r1.load_csv(conn, csv_file)
+else:
+    if r1.count_records(conn) == 0:
+        r1.load_csv(conn, csv_file)
+
 
 st.title("CST1510 Data App")
 
