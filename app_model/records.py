@@ -63,5 +63,6 @@ class Records:
         """DELETE one row.Returns how many rows were deleted"""
         cur = conn.cursor()
         cur.execute(f"DELETE FROM {TABLE} WHERE rowid = ?",(row_id,))
+        conn.commit()
         return cur.rowcount
 
